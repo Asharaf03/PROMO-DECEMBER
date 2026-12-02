@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.layer { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+#cam, #camfg { transform-origin:52% 46%; }
+#cam video, #camfg video, .bw video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#cam { z-index:1; }
+#capb { z-index:2; }
+#camfg { z-index:3; }
+#brolls { z-index:4; }
+.bw { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:50% 50%; }
+#cards { z-index:5; }
+#capf { z-index:6; }
+#flash { z-index:7; background:#fff; opacity:0; pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="83.767" data-width="1080" data-height="1920" data-fps="30">
+  <div id="cam" class="layer">
+<video id="t0" class="clip" src="assets/video/talk.mp4" data-start="0.0000" data-duration="3.7990" data-media-start="9.433" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t1" class="clip" src="assets/video/talk.mp4" data-start="3.8000" data-duration="2.3657" data-media-start="37.100" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t2" class="clip" src="assets/video/talk.mp4" data-start="6.1667" data-duration="3.0323" data-media-start="0.000" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t3" class="clip" src="assets/video/talk.mp4" data-start="9.2000" data-duration="2.6990" data-media-start="15.967" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t4" class="clip" src="assets/video/talk.mp4" data-start="11.9000" data-duration="1.8990" data-media-start="18.900" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t5" class="clip" src="assets/video/talk.mp4" data-start="13.8000" data-duration="10.8657" data-media-start="22.067" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t6" class="clip" src="assets/video/talk.mp4" data-start="24.6667" data-duration="5.9657" data-media-start="33.500" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t7" class="clip" src="assets/video/talk.mp4" data-start="30.6333" data-duration="1.7990" data-media-start="39.733" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t8" class="clip" src="assets/video/talk.mp4" data-start="32.4333" data-duration="2.5990" data-media-start="42.533" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t9" class="clip" src="assets/video/talk.mp4" data-start="35.0333" data-duration="4.1990" data-media-start="45.333" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t10" class="clip" src="assets/video/talk.mp4" data-start="39.2333" data-duration="2.5990" data-media-start="52.800" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t11" class="clip" src="assets/video/talk.mp4" data-start="41.8333" data-duration="6.1990" data-media-start="55.733" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t12" class="clip" src="assets/video/talk.mp4" data-start="48.0333" data-duration="2.2323" data-media-start="62.467" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t13" class="clip" src="assets/video/talk.mp4" data-start="50.2667" data-duration="3.3657" data-media-start="65.300" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t14" class="clip" src="assets/video/talk.mp4" data-start="53.6333" data-duration="3.4990" data-media-start="69.133" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t15" class="clip" src="assets/video/talk.mp4" data-start="57.1333" data-duration="3.5657" data-media-start="72.667" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t16" class="clip" src="assets/video/talk.mp4" data-start="60.7000" data-duration="2.0990" data-media-start="76.467" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t17" class="clip" src="assets/video/talk.mp4" data-start="62.8000" data-duration="1.6323" data-media-start="78.900" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t18" class="clip" src="assets/video/talk.mp4" data-start="64.4333" data-duration="2.7990" data-media-start="80.833" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t19" class="clip" src="assets/video/talk.mp4" data-start="67.2333" data-duration="2.1323" data-media-start="84.433" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t20" class="clip" src="assets/video/talk.mp4" data-start="69.3667" data-duration="1.3657" data-media-start="87.000" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t21" class="clip" src="assets/video/talk.mp4" data-start="70.7333" data-duration="8.0990" data-media-start="88.300" data-track-index="0" data-has-audio="true" playsinline></video>
+<video id="t22" class="clip" src="assets/video/talk.mp4" data-start="78.8333" data-duration="2.7323" data-media-start="96.667" data-track-index="0" data-has-audio="true" playsinline></video>
+  </div>
+  <div id="capb" class="layer" data-composition-id="capb" data-composition-src="compositions/capb.html" data-start="0" data-duration="83.767" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+  <div id="camfg" class="layer" data-layout-allow-occlusion>
+<video id="h0" class="clip" src="assets/video/host.webm" data-start="0.0000" data-duration="3.7990" data-media-start="9.433" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h1" class="clip" src="assets/video/host.webm" data-start="3.8000" data-duration="2.3657" data-media-start="37.100" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h2" class="clip" src="assets/video/host.webm" data-start="6.1667" data-duration="3.0323" data-media-start="0.000" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h3" class="clip" src="assets/video/host.webm" data-start="9.2000" data-duration="2.6990" data-media-start="15.967" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h4" class="clip" src="assets/video/host.webm" data-start="11.9000" data-duration="1.8990" data-media-start="18.900" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h5" class="clip" src="assets/video/host.webm" data-start="13.8000" data-duration="10.8657" data-media-start="22.067" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h6" class="clip" src="assets/video/host.webm" data-start="24.6667" data-duration="5.9657" data-media-start="33.500" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h7" class="clip" src="assets/video/host.webm" data-start="30.6333" data-duration="1.7990" data-media-start="39.733" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h8" class="clip" src="assets/video/host.webm" data-start="32.4333" data-duration="2.5990" data-media-start="42.533" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h9" class="clip" src="assets/video/host.webm" data-start="35.0333" data-duration="4.1990" data-media-start="45.333" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h10" class="clip" src="assets/video/host.webm" data-start="39.2333" data-duration="2.5990" data-media-start="52.800" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h11" class="clip" src="assets/video/host.webm" data-start="41.8333" data-duration="6.1990" data-media-start="55.733" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h12" class="clip" src="assets/video/host.webm" data-start="48.0333" data-duration="2.2323" data-media-start="62.467" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h13" class="clip" src="assets/video/host.webm" data-start="50.2667" data-duration="3.3657" data-media-start="65.300" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h14" class="clip" src="assets/video/host.webm" data-start="53.6333" data-duration="3.4990" data-media-start="69.133" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h15" class="clip" src="assets/video/host.webm" data-start="57.1333" data-duration="3.5657" data-media-start="72.667" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h16" class="clip" src="assets/video/host.webm" data-start="60.7000" data-duration="2.0990" data-media-start="76.467" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h17" class="clip" src="assets/video/host.webm" data-start="62.8000" data-duration="1.6323" data-media-start="78.900" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h18" class="clip" src="assets/video/host.webm" data-start="64.4333" data-duration="2.7990" data-media-start="80.833" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h19" class="clip" src="assets/video/host.webm" data-start="67.2333" data-duration="2.1323" data-media-start="84.433" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h20" class="clip" src="assets/video/host.webm" data-start="69.3667" data-duration="1.3657" data-media-start="87.000" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h21" class="clip" src="assets/video/host.webm" data-start="70.7333" data-duration="8.0990" data-media-start="88.300" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+<video id="h22" class="clip" src="assets/video/host.webm" data-start="78.8333" data-duration="2.7323" data-media-start="96.667" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+  </div>
+  <div id="brolls" class="layer">
+<div class="bw" id="bw0"><video id="b0" class="clip" src="assets/video/broll_6014.mp4" data-start="3.800" data-duration="0.800" data-media-start="0.00" data-track-index="2" muted playsinline></video></div>
+<div class="bw" id="bw1"><video id="b1" class="clip" src="assets/video/broll_6016.mp4" data-start="4.600" data-duration="0.700" data-media-start="0.00" data-track-index="2" muted playsinline></video></div>
+<div class="bw" id="bw2"><video id="b2" class="clip" src="assets/video/broll_6011.mp4" data-start="5.300" data-duration="0.867" data-media-start="0.00" data-track-index="2" muted playsinline></video></div>
+<div class="bw" id="bw3"><video id="b3" class="clip" src="assets/video/broll_6013.mp4" data-start="14.767" data-duration="2.200" data-media-start="0.00" data-track-index="2" muted playsinline></video></div>
+<div class="bw" id="bw4"><video id="b4" class="clip" src="assets/video/broll_6015.mp4" data-start="17.867" data-duration="1.800" data-media-start="0.00" data-track-index="2" muted playsinline></video></div>
+<div class="bw" id="bw5"><video id="b5" class="clip" src="assets/video/broll_6018.mp4" data-start="20.100" data-duration="1.867" data-media-start="0.00" data-track-index="2" muted playsinline></video></div>
+<div class="bw" id="bw6"><video id="b6" class="clip" src="assets/video/broll_6017.mp4" data-start="30.633" data-duration="1.767" data-media-start="0.60" data-track-index="2" muted playsinline></video></div>
+<div class="bw" id="bw7"><video id="b7" class="clip" src="assets/video/broll_6016.mp4" data-start="44.333" data-duration="2.000" data-media-start="0.00" data-track-index="2" muted playsinline></video></div>
+<div class="bw" id="bw8"><video id="b8" class="clip" src="assets/video/broll_6010.mp4" data-start="48.033" data-duration="2.100" data-media-start="0.00" data-track-index="2" muted playsinline></video></div>
+<div class="bw" id="bw9"><video id="b9" class="clip" src="assets/video/broll_6014.mp4" data-start="50.267" data-duration="1.700" data-media-start="0.00" data-track-index="2" muted playsinline></video></div>
+  </div>
+  <div id="cards" class="layer">
+<div id="card-price" data-composition-id="card-price" data-composition-src="compositions/card-price.html" data-start="26.033" data-duration="4.600" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="card-freecase" data-composition-id="card-freecase" data-composition-src="compositions/card-freecase.html" data-start="32.433" data-duration="2.600" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="card-freeext" data-composition-id="card-freeext" data-composition-src="compositions/card-freeext.html" data-start="35.033" data-duration="4.200" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="card-save1" data-composition-id="card-save1" data-composition-src="compositions/card-save1.html" data-start="39.233" data-duration="2.600" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="card-bundle" data-composition-id="card-bundle" data-composition-src="compositions/card-bundle.html" data-start="53.633" data-duration="3.500" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="card-ring" data-composition-id="card-ring" data-composition-src="compositions/card-ring.html" data-start="60.767" data-duration="3.667" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="card-save2" data-composition-id="card-save2" data-composition-src="compositions/card-save2.html" data-start="64.433" data-duration="2.800" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="card-dates" data-composition-id="card-dates" data-composition-src="compositions/card-dates.html" data-start="74.933" data-duration="3.900" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="card-end" data-composition-id="card-end" data-composition-src="compositions/card-end.html" data-start="81.567" data-duration="2.200" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  </div>
+  <div id="capf" class="layer" data-composition-id="capf" data-composition-src="compositions/capf.html" data-start="0" data-duration="83.767" data-track-index="6" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+  <div id="flash" class="layer"></div>
+<audio id="sfx0" class="clip" src="assets/sfx/pop.mp3" data-start="1.900" data-duration="0.720" data-media-start="0.0" data-track-index="7" data-volume="0.5"></audio>
+<audio id="sfx1" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.667" data-duration="0.575" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx2" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="4.733" data-duration="2.400" data-media-start="1.9" data-track-index="7" data-volume="0.35"></audio>
+<audio id="sfx3" class="clip" src="assets/sfx/pop.mp3" data-start="7.433" data-duration="0.720" data-media-start="0.0" data-track-index="7" data-volume="0.5"></audio>
+<audio id="sfx4" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.633" data-duration="0.575" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx5" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="17.300" data-duration="2.400" data-media-start="1.9" data-track-index="7" data-volume="0.35"></audio>
+<audio id="sfx6" class="clip" src="assets/sfx/pop.mp3" data-start="19.067" data-duration="0.720" data-media-start="0.0" data-track-index="8" data-volume="0.5"></audio>
+<audio id="sfx7" class="clip" src="assets/sfx/whoosh.mp3" data-start="19.967" data-duration="0.575" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx8" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="25.467" data-duration="2.400" data-media-start="1.9" data-track-index="7" data-volume="0.35"></audio>
+<audio id="sfx9" class="clip" src="assets/sfx/pop.mp3" data-start="26.600" data-duration="0.720" data-media-start="0.0" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx10" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="29.633" data-duration="2.100" data-media-start="0.0" data-track-index="7" data-volume="0.4"></audio>
+<audio id="sfx11" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="30.067" data-duration="2.400" data-media-start="1.9" data-track-index="8" data-volume="0.35"></audio>
+<audio id="sfx12" class="clip" src="assets/sfx/whoosh.mp3" data-start="32.300" data-duration="0.575" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx13" class="clip" src="assets/sfx/pop.mp3" data-start="34.367" data-duration="0.720" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx14" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="34.467" data-duration="2.400" data-media-start="1.9" data-track-index="8" data-volume="0.35"></audio>
+<audio id="sfx15" class="clip" src="assets/sfx/pop.mp3" data-start="35.200" data-duration="0.720" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx16" class="clip" src="assets/sfx/whoosh.mp3" data-start="39.100" data-duration="0.575" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx17" class="clip" src="assets/sfx/click-soft.mp3" data-start="39.433" data-duration="0.366" data-media-start="0.0" data-track-index="8" data-volume="0.9"></audio>
+<audio id="sfx18" class="clip" src="assets/sfx/click-soft.mp3" data-start="39.600" data-duration="0.366" data-media-start="0.0" data-track-index="9" data-volume="0.9"></audio>
+<audio id="sfx19" class="clip" src="assets/sfx/click-soft.mp3" data-start="39.733" data-duration="0.366" data-media-start="0.0" data-track-index="7" data-volume="0.9"></audio>
+<audio id="sfx20" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="41.000" data-duration="2.100" data-media-start="0.0" data-track-index="7" data-volume="0.3"></audio>
+<audio id="sfx21" class="clip" src="assets/sfx/whoosh.mp3" data-start="44.200" data-duration="0.575" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx22" class="clip" src="assets/sfx/pop.mp3" data-start="46.000" data-duration="0.720" data-media-start="0.0" data-track-index="7" data-volume="0.5"></audio>
+<audio id="sfx23" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="47.467" data-duration="2.400" data-media-start="1.9" data-track-index="7" data-volume="0.35"></audio>
+<audio id="sfx24" class="clip" src="assets/sfx/whoosh.mp3" data-start="50.133" data-duration="0.575" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx25" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="53.067" data-duration="2.400" data-media-start="1.9" data-track-index="7" data-volume="0.35"></audio>
+<audio id="sfx26" class="clip" src="assets/sfx/click-soft.mp3" data-start="54.200" data-duration="0.366" data-media-start="0.0" data-track-index="8" data-volume="0.9"></audio>
+<audio id="sfx27" class="clip" src="assets/sfx/click-soft.mp3" data-start="54.633" data-duration="0.366" data-media-start="0.0" data-track-index="8" data-volume="0.9"></audio>
+<audio id="sfx28" class="clip" src="assets/sfx/click-soft.mp3" data-start="55.100" data-duration="0.366" data-media-start="0.0" data-track-index="8" data-volume="0.9"></audio>
+<audio id="sfx29" class="clip" src="assets/sfx/whoosh.mp3" data-start="60.633" data-duration="0.575" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx30" class="clip" src="assets/sfx/sparkle.mp3" data-start="61.067" data-duration="1.800" data-media-start="0.0" data-track-index="8" data-volume="0.35"></audio>
+<audio id="sfx31" class="clip" src="assets/sfx/pop.mp3" data-start="63.333" data-duration="0.720" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx32" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="63.867" data-duration="2.400" data-media-start="1.9" data-track-index="8" data-volume="0.35"></audio>
+<audio id="sfx33" class="clip" src="assets/sfx/click-soft.mp3" data-start="64.633" data-duration="0.366" data-media-start="0.0" data-track-index="7" data-volume="0.9"></audio>
+<audio id="sfx34" class="clip" src="assets/sfx/click-soft.mp3" data-start="64.800" data-duration="0.366" data-media-start="0.0" data-track-index="9" data-volume="0.9"></audio>
+<audio id="sfx35" class="clip" src="assets/sfx/click-soft.mp3" data-start="64.933" data-duration="0.366" data-media-start="0.0" data-track-index="10" data-volume="0.9"></audio>
+<audio id="sfx36" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="66.200" data-duration="2.100" data-media-start="0.0" data-track-index="7" data-volume="0.3"></audio>
+<audio id="sfx37" class="clip" src="assets/sfx/whoosh.mp3" data-start="74.800" data-duration="0.575" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx38" class="clip" src="assets/sfx/pop.mp3" data-start="76.467" data-duration="0.720" data-media-start="0.0" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx39" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="81.000" data-duration="2.400" data-media-start="1.9" data-track-index="7" data-volume="0.35"></audio>
+<audio id="sfx40" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="81.733" data-duration="2.023" data-media-start="0.0" data-track-index="8" data-volume="0.35"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.set(["#cam","#camfg"],{scale:1.0},0.000);
+tl.set(["#cam","#camfg"],{scale:1.12},1.100);
+tl.set(["#cam","#camfg"],{scale:1.04},1.933);
+tl.set(["#cam","#camfg"],{scale:1.18},3.800);
+tl.set(["#cam","#camfg"],{scale:1.0},5.200);
+tl.set(["#cam","#camfg"],{scale:1.12},6.167);
+tl.set(["#cam","#camfg"],{scale:1.04},6.267);
+tl.set(["#cam","#camfg"],{scale:1.18},7.467);
+tl.set(["#cam","#camfg"],{scale:1.0},8.233);
+tl.set(["#cam","#camfg"],{scale:1.12},9.200);
+tl.set(["#cam","#camfg"],{scale:1.04},10.633);
+tl.set(["#cam","#camfg"],{scale:1.18},11.900);
+tl.set(["#cam","#camfg"],{scale:1.0},13.800);
+tl.set(["#cam","#camfg"],{scale:1.12},16.467);
+tl.set(["#cam","#camfg"],{scale:1.04},17.867);
+tl.set(["#cam","#camfg"],{scale:1.18},19.100);
+tl.set(["#cam","#camfg"],{scale:1.0},20.100);
+tl.set(["#cam","#camfg"],{scale:1.12},21.867);
+tl.set(["#cam","#camfg"],{scale:1.04},23.700);
+tl.set(["#cam","#camfg"],{scale:1.18},24.667);
+tl.set(["#cam","#camfg"],{scale:1.0},30.633);
+tl.set(["#cam","#camfg"],{scale:1.12},32.433);
+tl.set(["#cam","#camfg"],{scale:1.04},35.033);
+tl.set(["#cam","#camfg"],{scale:1.18},39.233);
+tl.set(["#cam","#camfg"],{scale:1.0},41.833);
+tl.set(["#cam","#camfg"],{scale:1.12},43.467);
+tl.set(["#cam","#camfg"],{scale:1.04},46.033);
+tl.set(["#cam","#camfg"],{scale:1.18},48.033);
+tl.set(["#cam","#camfg"],{scale:1.0},50.267);
+tl.set(["#cam","#camfg"],{scale:1.12},52.467);
+tl.set(["#cam","#camfg"],{scale:1.04},53.633);
+tl.set(["#cam","#camfg"],{scale:1.18},57.133);
+tl.set(["#cam","#camfg"],{scale:1.0},58.833);
+tl.set(["#cam","#camfg"],{scale:1.12},60.700);
+tl.set(["#cam","#camfg"],{scale:1.04},62.800);
+tl.set(["#cam","#camfg"],{scale:1.18},64.433);
+tl.set(["#cam","#camfg"],{scale:1.0},67.233);
+tl.set(["#cam","#camfg"],{scale:1.12},69.300);
+tl.set(["#cam","#camfg"],{scale:1.04},69.367);
+tl.set(["#cam","#camfg"],{scale:1.18},70.733);
+tl.set(["#cam","#camfg"],{scale:1.0},73.567);
+tl.set(["#cam","#camfg"],{scale:1.12},78.833);
+tl.set(["#cam","#camfg"],{scale:1.04},80.733);
+tl.set("#flash",{opacity:0},0);
+tl.fromTo("#flash",{opacity:0.85},{opacity:0,duration:0.22,ease:"power2.out"},3.800);
+tl.fromTo("#flash",{opacity:0.85},{opacity:0,duration:0.22,ease:"power2.out"},6.167);
+tl.fromTo("#bw0",{scale:1.12},{scale:1.0,duration:0.800,ease:"power2.out"},3.800);
+tl.fromTo("#bw1",{scale:1.12},{scale:1.0,duration:0.700,ease:"power2.out"},4.600);
+tl.fromTo("#bw2",{scale:1.12},{scale:1.0,duration:0.867,ease:"power2.out"},5.300);
+tl.fromTo("#bw3",{scale:1.12},{scale:1.0,duration:2.200,ease:"power2.out"},14.767);
+tl.fromTo("#bw4",{scale:1.12},{scale:1.0,duration:1.800,ease:"power2.out"},17.867);
+tl.fromTo("#bw5",{scale:1.12},{scale:1.0,duration:1.867,ease:"power2.out"},20.100);
+tl.fromTo("#bw6",{scale:1.12},{scale:1.0,duration:1.767,ease:"power2.out"},30.633);
+tl.fromTo("#bw7",{scale:1.12},{scale:1.0,duration:2.000,ease:"power2.out"},44.333);
+tl.fromTo("#bw8",{scale:1.12},{scale:1.0,duration:2.100,ease:"power2.out"},48.033);
+tl.fromTo("#bw9",{scale:1.12},{scale:1.0,duration:1.700,ease:"power2.out"},50.267);
+tl.to("#flash",{opacity:0,duration:0.01},83.717);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

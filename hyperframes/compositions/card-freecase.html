@@ -1,0 +1,56 @@
+<template>
+<style>
+@font-face{font-family:'MontserratHF';font-weight:500;src:url('assets/fonts/Montserrat-500.ttf') format('truetype');}
+@font-face{font-family:'MontserratHF';font-weight:700;src:url('assets/fonts/Montserrat-700.ttf') format('truetype');}
+@font-face{font-family:'MontserratHF';font-weight:800;src:url('assets/fonts/Montserrat-800.ttf') format('truetype');}
+@font-face{font-family:'MontserratHF';font-weight:900;src:url('assets/fonts/Montserrat-900.ttf') format('truetype');}
+
+#root{position:absolute;inset:0;overflow:hidden}
+.bgc{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 38%,#ffffff 0%,#f1f3f8 55%,#dfe3ec 100%)}
+.stage{position:absolute;inset:0;font-family:'MontserratHF';text-align:center;color:#17246B}
+.el{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.lab{font-weight:700;font-size:46px;color:#4a5068}
+.navy{font-weight:900;font-size:120px;color:#17246B;letter-spacing:-.02em;line-height:1}
+.box{display:inline-block;background:#2B44C8;color:#fff;font-weight:900;letter-spacing:-.02em;line-height:1;padding:18px 34px 24px;box-shadow:0 18px 40px rgba(20,40,140,.28)}
+.strike{display:inline-block;position:relative;font-weight:900;font-size:130px;color:#9aa0ae;letter-spacing:-.02em;line-height:1}
+.strike i{position:absolute;left:-12px;right:-12px;top:52%;height:14px;background:#E0313F;transform-origin:0 50%;border-radius:7px}
+.pill{display:inline-block;border:5px solid #17246B;border-radius:60px;padding:16px 42px;font-weight:800;font-size:42px;color:#17246B;background:#fff}
+.row{display:flex;align-items:center;gap:30px;margin:0 auto;width:860px;height:150px;background:#fff;border-left:12px solid #2B44C8;border-radius:22px;
+     box-shadow:0 14px 34px rgba(20,30,80,.16);padding:0 36px;text-align:left}
+.row .ck{width:84px;height:84px;border-radius:50%;background:#2B44C8;flex:none;position:relative}
+.row .ck:after{content:"";position:absolute;left:24px;top:18px;width:22px;height:38px;border:solid #fff;border-width:0 10px 10px 0;transform:rotate(45deg)}
+.row .tx{font-weight:800;font-size:46px;color:#17246B}
+.row .vl{margin-left:auto;font-weight:700;font-size:34px;color:#8a90a2}
+.cal{width:250px;height:250px;margin:0 auto;position:relative}
+.cal .bd{position:absolute;left:0;top:26px;width:250px;height:224px;border:9px solid #2B44C8;border-radius:30px;background:#fff;box-sizing:border-box}
+.cal .hd{position:absolute;left:0;top:26px;width:250px;height:76px;background:#2B44C8;border-radius:30px 30px 0 0}
+.cal .rg{position:absolute;top:0;width:22px;height:62px;background:#17246B;border-radius:11px}
+.cal .d{position:absolute;width:40px;height:32px;border-radius:8px;background:#c9d1ee}
+.eq{font-weight:800;font-size:44px;color:#17246B}
+.big{font-size:200px}
+
+</style>
+<div id="root" data-composition-id="card-freecase" data-width="1080" data-height="1920" data-layout-allow-overlap>
+  <div class="bgc"></div>
+  <div class="stage" id="freecase-stage">
+<div class="el" id="freecase-l" style="top:520px"><div class="lab">dapat sekali dengan</div></div>
+<div class="el" id="freecase-n1" style="top:620px"><div class="navy">PU LEATHER</div></div>
+<div class="el" id="freecase-n2" style="top:750px"><div class="navy">CASE</div></div>
+<div class="el" id="freecase-pl" style="top:930px"><div class="pill">harga asal RM180</div></div>
+<div class="el" id="freecase-fr" style="top:1080px"><div class="box big">FREE</div></div>
+  </div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#freecase-stage",{clipPath:"circle(0% at 50% 48%)"},{clipPath:"circle(150% at 50% 48%)",duration:0.34,ease:"power3.out"},0);
+tl.fromTo("#freecase-l",{opacity:0,y:40,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.34,ease:"expo.out"},0.120);
+tl.fromTo("#freecase-n1",{opacity:0,y:40,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.34,ease:"expo.out"},0.220);
+tl.fromTo("#freecase-n2",{opacity:0,y:40,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.34,ease:"expo.out"},0.300);
+tl.fromTo("#freecase-pl",{opacity:0,y:40,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.34,ease:"expo.out"},1.033);
+tl.fromTo("#freecase-fr",{opacity:0,scale:1.4,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.32,ease:"back.out(1.7)"},2.033);
+
+tl.to("#freecase-stage",{opacity:1,duration:2.590},0);
+window.__timelines["card-freecase"] = tl;
+</script>
+</template>
