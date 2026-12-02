@@ -203,12 +203,22 @@ for i, (rid, a, b, small, big, hl) in enumerate(CAPS):
         if s < cs_ < e: e = cs_
         if cs_ <= s < ce_: s = ce_
     if e - s < 0.25: continue
-    front = covered(s, e)
-    groups_f.append((f"gs{i}", s, e, small, None, hl, front))
-    (groups_f if front else groups_b).append((f"gb{i}", s, e, None, big, hl, front))
+    groups_f.append((f"gs{i}", s, e, small, None, hl, True, True, True))
+    # split the big word at b-roll/card edges: behind the host while the host is
+    # on screen, in front only while b-roll or a card covers the host
+    cuts = sorted(set([s, e] + [x for a2, b2, _ in broll_spans + card_spans for x in (a2, b2) if s < x < e]))
+    parts = [(a2, b2, covered(a2, b2)) for a2, b2 in zip(cuts, cuts[1:]) if b2 - a2 > 0.02]
+    merged = []
+    for a2, b2, cv in parts:
+        if merged and merged[-1][2] == cv: merged[-1][1] = b2
+        else: merged.append([a2, b2, cv])
+    for k2, (a2, b2, cv) in enumerate(merged):
+        gid = f"gb{i}" + (f"p{k2}" if len(merged) > 1 else "")
+        (groups_f if cv else groups_b).append((gid, a2, b2, None, big, hl, cv, k2 == 0, k2 == len(merged) - 1))
 
 # pop SFX on highlight words that land over b-roll/talk (not every one: every other)
-for gid, s, e, small, big, hl, front in groups_b + groups_f:
+for gid, s, e, small, big, hl, front, a_in, a_out in groups_b + groups_f:
+    if not a_in: continue
     if big and big.rstrip("!?.") in ("PROMOSI", "ACAP TRUMP", "13 SPLICE", "PREMIUM 3/4"): sfx("pop", s + 0.06, 0.5)
 
 FONT_FACES = "\n".join(
@@ -231,23 +241,26 @@ CAP_CSS = """
 
 def cap_comp(cid, groups, cls):
     parts, tl = [], []
-    for gid, s, e, small, big, hl, front in groups:
+    for gid, s, e, small, big, hl, front, a_in, a_out in groups:
         d = fr(e - s)
         inner = ""
         if small is not None and small:
             inner += f'<div class="sm" id="{gid}-t">{esc(small)}</div>'
         if big is not None:
             fs = fit_big(big, hl)
-            top = 545 if not front else 600
+            top = 545
             inner += f'<div class="bgw {"front" if front else "behind"}" style="top:{top}px"><div class="in" id="{gid}-t" style="font-size:{fs}px">{big_html(big, hl)}</div></div>'
         if not inner: continue
         parts.append(f'<div id="{gid}" class="clip cg" data-start="{s:.3f}" data-duration="{d:.3f}" data-track-index="0">{inner}</div>')
         tgt = f"#{gid}-t"
-        if big is not None:
+        if big is not None and not a_in:
+            pass
+        elif big is not None:
             tl.append(f'tl.fromTo("{tgt}",{{scale:1.35,opacity:0,filter:"blur(10px)"}},{{scale:1,opacity:1,filter:"blur(0px)",duration:0.28,ease:"back.out(1.6)"}},{s+0.03:.3f});')
         else:
             tl.append(f'tl.fromTo("{tgt}",{{opacity:0,y:14,filter:"blur(6px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:0.18,ease:"power3.out"}},{s:.3f});')
-        tl.append(f'tl.to("{tgt}",{{opacity:0,duration:0.08,ease:"power2.in"}},{max(s, e-0.08):.3f});')
+        if a_out:
+            tl.append(f'tl.to("{tgt}",{{opacity:0,duration:0.08,ease:"power2.in"}},{max(s, e-0.08):.3f});')
     body = "\n".join(parts)
     return f"""<template>
 <style>
