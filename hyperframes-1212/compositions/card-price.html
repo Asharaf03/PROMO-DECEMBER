@@ -1,0 +1,57 @@
+<template>
+<style>
+@font-face{font-family:'AntonHF';font-weight:400;src:url('assets/fonts/Anton-400.ttf') format('truetype');}
+@font-face{font-family:'MontserratHF';font-weight:700;src:url('assets/fonts/Montserrat-700.ttf') format('truetype');}
+@font-face{font-family:'MontserratHF';font-weight:800;src:url('assets/fonts/Montserrat-800.ttf') format('truetype');}
+@font-face{font-family:'MontserratHF';font-weight:900;src:url('assets/fonts/Montserrat-900.ttf') format('truetype');}
+
+#root{position:absolute;inset:0;overflow:hidden}
+.bgc{position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 40%,#1d1d1d 0%,#0c0c0c 60%,#000 100%)}
+.bgc.ov{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.72) 30%,rgba(0,0,0,.78) 75%,rgba(0,0,0,.45) 100%)}
+.stripe{position:absolute;left:-200px;width:1480px;height:70px;background:repeating-linear-gradient(135deg,#FFD21F 0 40px,#111 40px 80px);opacity:.95}
+.stage{position:absolute;inset:0;text-align:center;color:#fff}
+.el{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.lab{font-family:'MontserratHF';font-weight:800;font-size:44px;color:#fff;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.ant{font-family:'AntonHF';font-weight:400;line-height:1;color:#fff;letter-spacing:.01em}
+.yel{color:#FFD21F}
+.box{display:inline-block;background:#FFD21F;color:#000;font-family:'AntonHF';line-height:1;padding:14px 40px 20px;transform:rotate(-2deg);box-shadow:0 0 0 6px #000,0 0 60px rgba(255,210,31,.45)}
+.strike{display:inline-block;position:relative;font-family:'AntonHF';font-size:170px;color:#8d8d8d;line-height:1}
+.strike i{position:absolute;left:-16px;right:-16px;top:50%;height:18px;background:#FF3B30;transform-origin:0 50%;border-radius:9px;rotate:-8deg}
+.pill{display:inline-block;border:5px solid #FFD21F;border-radius:60px;padding:14px 44px;font-family:'MontserratHF';font-weight:900;font-size:44px;color:#FFD21F;letter-spacing:.04em}
+.row{display:flex;align-items:center;margin:0 auto;width:840px;height:120px;background:rgba(15,15,15,.82);border-left:14px solid #FFD21F;border-radius:16px;padding:0 40px;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.row .k{font-family:'MontserratHF';font-weight:800;font-size:40px;color:#fff;letter-spacing:.06em}
+.row .v{margin-left:auto;font-family:'AntonHF';font-size:76px;color:#FFD21F;line-height:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 16px;width:840px;margin:0 auto}
+.grid div{font-family:'MontserratHF';font-weight:800;font-size:31px;color:#fff;background:rgba(255,255,255,.07);border-left:8px solid #FFD21F;padding:9px 16px;text-align:left;border-radius:8px}
+
+</style>
+<div id="root" data-composition-id="card-price" data-width="1080" data-height="1920" data-layout-allow-overlap>
+ <div id="price-wrap" style="position:absolute;inset:0">
+  <div class="bgc" id="price-bg"></div>
+  <div class="stripe" id="price-s1" style="top:110px;rotate:-4deg"></div><div class="stripe" id="price-s2" style="top:1720px;rotate:-4deg"></div>
+  <div class="stage" id="price-stage">
+<div class="el" id="price-l1" style="top:275px"><div class="lab">harga sebelum ni</div></div>
+<div class="el" id="price-v1" style="top:335px"><div class="strike">RM99<i id="price-x"></i></div></div>
+<div class="el" id="price-l2" style="top:555px"><div class="lab">promo kaw kaw 12.12</div></div>
+<div class="el" id="price-v2" style="top:620px"><div class="box" style="font-size:230px">RM77</div></div>
+<div class="el" id="price-p" style="top:935px"><div class="ant" style="font-size:130px">SAHAJA!</div></div>
+<div class="el" id="price-n" style="top:1110px"><div class="pill">ARENA MILLET CUE</div></div>
+  </div>
+ </div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#price-wrap",{clipPath:"polygon(0 0,0 0,0 100%,0 100%)"},{clipPath:"polygon(0 0,130% 0,100% 100%,-30% 100%)",duration:0.3,ease:"power3.out"},0);
+tl.fromTo("#price-s1",{x:-1500},{x:0,duration:0.35,ease:"expo.out"},0.02);tl.fromTo("#price-s2",{x:1500},{x:0,duration:0.35,ease:"expo.out"},0.02);tl.fromTo(["#price-s1","#price-s2"],{backgroundPositionX:0},{backgroundPositionX:306,duration:3.400,ease:"none"},0);
+tl.fromTo("#price-l1",{opacity:0,y:50,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.3,ease:"expo.out"},0.100);
+tl.fromTo("#price-v1",{opacity:0,scale:1.8,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.28,ease:"back.out(2)"},0.180);
+tl.fromTo("#price-l2",{opacity:0,y:50,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.3,ease:"expo.out"},0.883);
+tl.fromTo("#price-v2",{opacity:0,scale:1.8,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.28,ease:"back.out(2)"},1.133);
+tl.fromTo("#price-p",{opacity:0,scale:1.8,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.28,ease:"back.out(2)"},2.133);
+tl.fromTo("#price-n",{opacity:0,y:50,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.3,ease:"expo.out"},2.433);
+tl.fromTo("#price-x",{scaleX:0},{scaleX:1,duration:0.2,ease:"power3.out"},0.467);tl.fromTo("#price-v2",{x:0},{keyframes:[{x:-16,duration:0.04},{x:14,duration:0.04},{x:-9,duration:0.04},{x:5,duration:0.04},{x:0,duration:0.04}]},1.333);
+tl.to("#price-stage",{opacity:1,duration:3.390},0);
+window.__timelines["card-price"] = tl;
+</script>
+</template>
