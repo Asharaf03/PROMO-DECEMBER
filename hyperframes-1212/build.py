@@ -83,7 +83,8 @@ CAPS = [
     ("tease", 55.28, 56.28, "", "RM77", "all"),
     ("tease", 56.28, 57.52, "", "SAHAJA!", "all"),
     ("intro", 2.60, 3.30, "yo,", "KAWAN-KAWAN!", "last"),
-    ("intro", 3.30, 4.98, "selamat malam, bersama", "DENGAN AKU", ""),
+    ("intro", 3.30, 3.96, "selamat malam, bersama", "DENGAN AKU", ""),
+    ("intro", 4.14, 4.98, "", "MATDAN", "all"),
     ("r1", 5.24, 6.42, "sebelum ni kita punya", "PROMOTION", ""),
     ("r1", 6.42, 7.52, "", "RM99", "all"),
     ("r2", 8.76, 10.16, "", "RAMAI TANYA", "last"),
@@ -94,7 +95,7 @@ CAPS = [
     ("r4", 21.46, 22.14, "kita ada buat", "PROMOTION", ""),
     ("r5", 24.24, 25.70, "yang ini", "DIA!", "last"),
     ("r5", 25.74, 26.70, "", "KAYU DIA", "last"),
-    ("r5", 26.74, 27.70, "", "ARENA MILLET CUE", "last"),
+    ("r5", 26.74, 27.70, "", "ARENA BILLIARD", "last"),
     ("r7", 40.32, 41.32, "yang ini kita buat", "PROMOTION", ""),
     ("r7", 41.32, 43.50, "namanya", "KAW KAW!", "all"),
     ("r7", 43.70, 44.36, "", "SEBAB APA?", "last"),
@@ -191,9 +192,9 @@ ZOOMS = [1.0, 1.12, 1.04, 1.18]
 
 # ---------------------------------------------------------------- SFX
 SFX = []
-SFXDUR = {"whoosh": 0.575, "whoosh-short": 0.575, "whoosh-cinematic": 5.54, "pop": 0.72, "impact-bass-1": 2.1,
+SFXDUR = {"chime": 2.5, "ping": 1.32, "error": 1.0, "whoosh": 0.575, "whoosh-short": 0.575, "whoosh-cinematic": 5.54, "pop": 0.72, "impact-bass-1": 2.1,
           "impact-bass-2": 2.59, "sparkle": 1.8, "click-soft": 0.366, "glitch-1": 1.2, "riser": 4.2}
-PEAK = {"whoosh": 0.164, "whoosh-short": 0.164, "whoosh-cinematic": 2.55, "pop": 0.122, "impact-bass-1": 0.075,
+PEAK = {"chime": 0.4, "ping": 0.3, "error": 0.6, "whoosh": 0.164, "whoosh-short": 0.164, "whoosh-cinematic": 2.55, "pop": 0.122, "impact-bass-1": 0.075,
         "impact-bass-2": 0.075, "sparkle": 0.03, "click-soft": 0.075, "glitch-1": 0.10, "riser": 4.1}
 MSTART = {"whoosh-cinematic": 1.95, "riser": 2.0}
 def sfx(name, t_hit, vol):
@@ -255,7 +256,7 @@ for gid, s, e, small, big, hl, front, a_in, a_out in groups_b + groups_f:
         sfx("impact-bass-2", s + 0.04, 0.4); SHAKES.append(s + 0.04)
     elif key in ("RM99",):
         sfx("pop", s + 0.05, 0.45)
-    elif key in ("SAMPAI HABIS", "FIGHT LAGI", "DEMI KORANG", "ARENA MILLET CUE", "DATANG CEPAT", "DEKAT SANA"):
+    elif key in ("SAMPAI HABIS", "FIGHT LAGI", "DEMI KORANG", "ARENA BILLIARD", "DATANG CEPAT", "DEKAT SANA"):
         sfx("pop", s + 0.05, 0.4)
     elif key == "ADA JUAL TAK?" or key == "ADA JUAL TAK":
         sfx("whoosh-short", s + 0.02, 0.35)
@@ -407,7 +408,7 @@ for s, e, cid in card_spans:
         specs = [("BERAT", "17–20 OZ", 29.56), ("PANJANG", '57"', 32.42), ("SAIZ TIP", "9.5 MM", 33.58),
                  ("BALANCING", "44", 36.16), ("GRIP", "29–30", 37.70)]
         els = [("l", 275, '<div class="lab">spesifikasi</div>', 0.1, "rise"),
-               ("h", 335, '<div class="ant yel" style="font-size:110px">ARENA MILLET CUE</div>', 0.18, "pop")]
+               ("h", 335, '<div class="ant yel" style="font-size:110px">ARENA BILLIARD</div>', 0.18, "pop")]
         for j, (k, v, t) in enumerate(specs):
             els.append((f"r{j}", 505 + j * 140, f'<div class="row"><div class="k">{k}</div><div class="v">{v}</div></div>', rel("specs", t, s), "slide"))
             sfx("click-soft", s + rel("specs", t, s) + 0.05, 0.9)
@@ -419,7 +420,7 @@ for s, e, cid in card_spans:
                ("l2", 555, '<div class="lab">promo kaw kaw 12.12</div>', t77 - 0.25, "rise"),
                ("v2", 620, '<div class="box" style="font-size:230px">RM77</div>', t77, "pop"),
                ("p", 935, '<div class="ant" style="font-size:130px">SAHAJA!</div>', tsa, "pop"),
-               ("n", 1110, '<div class="pill">ARENA MILLET CUE</div>', tsa + 0.3, "rise")]
+               ("n", 1110, '<div class="pill">ARENA BILLIARD</div>', tsa + 0.3, "rise")]
         js = (f'tl.fromTo("#price-x",{{scaleX:0}},{{scaleX:1,duration:0.2,ease:"power3.out"}},{t99:.3f});'
               f'tl.fromTo("#price-v2",{{x:0}},{{keyframes:[{{x:-16,duration:0.04}},{{x:14,duration:0.04}},{{x:-9,duration:0.04}},{{x:5,duration:0.04}},{{x:0,duration:0.04}}]}},{t77+0.2:.3f});')
         sfx("whoosh", s + 0.02, 0.5); sfx("pop", s + t99, 0.5)
@@ -448,7 +449,7 @@ for s, e, cid in card_spans:
         els = [("l", 270, '<div class="lab">promo kaw kaw</div>', 0.08, "rise"),
                ("h", 330, '<div class="ant yel" style="font-size:220px">12.12</div>', 0.12, "pop"),
                ("v", 590, '<div class="box" style="font-size:170px">RM77</div>', 0.35, "pop"),
-               ("n", 835, '<div class="ant" style="font-size:84px">ARENA MILLET CUE</div>', 0.55, "rise"),
+               ("n", 835, '<div class="ant" style="font-size:84px">ARENA BILLIARD</div>', 0.55, "rise"),
                ("d", 950, '<div class="pill" style="font-size:36px">12 – 13 DIS 2026 · SABTU &amp; AHAD</div>', 0.7, "rise"),
                ("c", 1060, '<div class="lab" style="opacity:1">semua cawangan</div>', 0.85, "rise"),
                ("i", 1118, '<div class="ant" style="font-size:100px">IMMORTAL CUE</div>', 0.95, "rise")]
@@ -468,6 +469,131 @@ FLASHES += [tease_s, intro_s]
 sfx("whoosh-cinematic", intro_s, 0.35)
 sfx("riser", o("tease", 55.28), 0.35)
 
+# ---------------------------------------------------------------- fun FX (emoji, speed lines, bursts, money rain, stamp)
+FX = [
+    ("emoji", "hook", 0.0, 1.24, "👀"),
+    ("lines", "tease", 55.28, 57.52, None), ("burst", "tease", 55.28, 57.52, None), ("rain", "tease", 55.28, 57.52, "💸"),
+    ("emoji", "intro", 4.14, 4.98, "😎"),
+    ("emoji", "r2", 11.18, 12.26, "🥺"),
+    ("hearts", "r3", 17.56, 19.64, "❤️"),
+    ("burst", "r4", 19.92, 21.46, None), ("emoji2", "r4", 19.92, 21.46, "✨"),
+    ("lines", "r7", 41.32, 43.50, None), ("burst", "r7", 41.32, 43.50, None), ("emoji2", "r7", 41.32, 43.50, "🔥"),
+    ("emoji", "r7", 43.70, 44.36, "🤔"),
+    ("lines", "r8", 46.84, 48.54, None), ("emoji", "r8", 46.84, 48.54, "🥊"),
+    ("emoji", "r11", 64.30, 65.00, "🏃"), ("lines", "r11", 64.30, 65.00, None),
+    ("emoji", "r11", 65.14, 65.62, "🤔"),
+    ("lines", "r11", 65.70, 66.88, None), ("emoji", "r11", 65.70, 66.88, "😱"), ("stamp", "r11", 65.70, 67.84, "STOK TERHAD"),
+    ("multi", "r12", 70.64, 72.10, 1), ("multi", "r12", 72.16, 72.84, 2), ("multi", "r12", 72.90, 73.64, 3),
+    ("lines", "r14", 103.30, 104.88, None), ("burst", "r14", 103.30, 104.88, None), ("rain", "r14", 103.30, 104.88, "💸"),
+    ("emoji", "r15", 105.56, 106.68, "👋"),
+]
+def prand(i):  # deterministic 0..1
+    x = (i * 2654435761) % 4294967296
+    return (x % 10007) / 10007.0
+
+STAR = []
+for k in range(32):
+    import math
+    r = 470 if k % 2 == 0 else 330
+    a = math.pi * 2 * k / 32
+    STAR.append(f"{540 + r * math.cos(a):.1f},{430 + r * 0.62 * math.sin(a):.1f}")
+STAR_SVG = f'<svg width="1080" height="900" viewBox="0 0 1080 900" style="position:absolute;left:0;top:0"><polygon points="{" ".join(STAR)}" fill="#FF3B30" stroke="#000" stroke-width="10" stroke-linejoin="round"/></svg>'
+LINES = []
+for k in range(56):
+    a = math.pi * 2 * (k + prand(k) * 0.6) / 56
+    w = 0.010 + prand(k + 99) * 0.014
+    r0 = 330 + prand(k + 7) * 160
+    pts = [(540 + r0 * math.cos(a), 700 + r0 * math.sin(a)), (540 + 1600 * math.cos(a - w), 700 + 1600 * math.sin(a - w)),
+           (540 + 1600 * math.cos(a + w), 700 + 1600 * math.sin(a + w))]
+    LINES.append('<polygon points="' + " ".join(f"{x:.0f},{y:.0f}" for x, y in pts) + '"/>')
+LINES_SVG = f'<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"><g fill="rgba(0,0,0,.6)">{"".join(LINES)}</g></svg>'
+
+fx_items, fx_tl, fx_front, fx_ftl = [], [], [], []
+EMO = "font-family:'EmojiHF';line-height:1;position:absolute"
+def emo_pop(sel, s, d, side, n):
+    fx_tl.append(f'tl.fromTo("{sel}",{{scale:0,rotation:{-40 * side}}},{{scale:1,rotation:0,duration:0.45,ease:"elastic.out(1,0.45)"}},{s:.3f});')
+    if d > 0.6:
+        fx_tl.append(f'tl.to("{sel}",{{y:-140,duration:{d-0.3:.3f},ease:"sine.out"}},{s+0.3:.3f});')
+        reps = max(1, int((d - 0.45) / 0.2))
+        fx_tl.append(f'tl.fromTo("{sel}",{{rotation:-12}},{{rotation:12,duration:0.2,yoyo:true,repeat:{reps - 1 if reps % 2 else reps},ease:"sine.inOut"}},{s+0.45:.3f});')
+    fx_tl.append(f'tl.to("{sel}",{{opacity:0,scale:0.4,duration:0.1}},{s+d-0.1:.3f});')
+
+for i, (kind, rid, a, b, arg) in enumerate(FX):
+    s, e = ospan(rid, a, b)
+    for cs_, ce_, cid in card_spans:
+        if s < cs_ < e: e = cs_
+    if any(cs_ <= s < ce_ for cs_, ce_, _ in card_spans): continue
+    d = fr(e - s)
+    if d < 0.3: continue
+    gid = f"fx{i}"
+    inner = ""
+    if kind in ("emoji", "emoji2", "multi"):
+        if kind == "multi":
+            glyphs = [("😤", 930, 760), ("❓", 150, 720), ("❓", 160, 1080), ("😤", 920, 1100)][:{1: 1, 2: 2, 3: 4}[arg]]
+        elif kind == "emoji2":
+            glyphs = [(arg, 150, 760), (arg, 930, 760)]
+        else:
+            glyphs = [(arg, 930 if i % 2 else 150, 800)]
+        for k, (g, x, y) in enumerate(glyphs):
+            inner += f'<div id="{gid}-{k}" style="{EMO};left:{x-90}px;top:{y-90}px;width:180px;height:180px;font-size:150px;text-align:center">{g}</div>'
+        for k, (g, x, y) in enumerate(glyphs):
+            emo_pop(f"#{gid}-{k}", s + 0.04 + k * 0.07, d - 0.04 - k * 0.07, 1 if x > 540 else -1, k)
+        sfx("pop", s + 0.06, 0.35)
+        if kind == "multi" and arg == 3: sfx("error", s + 0.1, 0.35); SHAKES.append(s + 0.1)
+    elif kind == "hearts":
+        for k in range(6):
+            x = [140, 930, 230, 860, 120, 960][k]; y0 = 1250 + prand(k) * 150
+            inner += f'<div id="{gid}-{k}" style="{EMO};left:{x-60}px;top:{y0:.0f}px;font-size:{100 + int(prand(k+3)*50)}px">{arg}</div>'
+            t0 = s + k * 0.16
+            fx_tl.append(f'tl.fromTo("#{gid}-{k}",{{y:0,scale:0.3,opacity:0}},{{y:-650,scale:1,opacity:1,duration:{max(0.5, d - k*0.16):.3f},ease:"power1.out"}},{t0:.3f});')
+            fx_tl.append(f'tl.fromTo("#{gid}-{k}",{{x:-25}},{{x:25,duration:0.25,yoyo:true,repeat:5,ease:"sine.inOut"}},{t0:.3f});')
+            fx_tl.append(f'tl.to("#{gid}-{k}",{{opacity:0,duration:0.12}},{s+d-0.12:.3f});')
+        sfx("chime", s + 0.05, 0.3)
+    elif kind == "rain":
+        for k in range(16):
+            x = 40 + prand(k + i) * 1000; t0 = s + prand(k + 50) * max(0.2, d - 0.9)
+            inner += f'<div id="{gid}-{k}" style="{EMO};left:{x:.0f}px;top:-200px;font-size:{90 + int(prand(k+11)*60)}px">{arg}</div>'
+            fx_tl.append(f'tl.fromTo("#{gid}-{k}",{{y:0,rotation:{-30 + prand(k)*60:.0f}}},{{y:2300,rotation:{-200 + prand(k+5)*400:.0f},duration:{1.0 + prand(k+21)*0.5:.3f},ease:"power1.in"}},{t0:.3f});')
+        sfx("sparkle", s + 0.2, 0.35)
+    elif kind == "lines":
+        inner = f'<div id="{gid}-l" style="position:absolute;inset:0;transform-origin:540px 700px">{LINES_SVG}</div>'
+        fx_tl.append(f'tl.fromTo("#{gid}-l",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:0.15}},{s:.3f});')
+        t = s + 0.06; k = 0
+        while t < s + d - 0.05:
+            fx_tl.append(f'tl.set("#{gid}-l",{{rotation:{(k % 3) * 2.2 - 2.2:.1f},scale:{1 + (k % 2) * 0.05}}},{t:.3f});'); t += 0.07; k += 1
+    elif kind == "burst":
+        inner = f'<div id="{gid}-b" style="position:absolute;left:0;top:{BIG_TOP - 300}px;width:1080px;height:900px;transform-origin:540px 430px">{STAR_SVG}</div>'
+        fx_tl.append(f'tl.fromTo("#{gid}-b",{{scale:0,rotation:-25}},{{scale:1,rotation:0,duration:0.35,ease:"back.out(2.4)"}},{s:.3f});')
+        fx_tl.append(f'tl.to("#{gid}-b",{{rotation:8,duration:{max(0.1, d-0.45):.3f},ease:"none"}},{s+0.35:.3f});')
+        fx_tl.append(f'tl.to("#{gid}-b",{{scale:0,duration:0.1}},{s+d-0.1:.3f});')
+    elif kind == "stamp":
+        fx_front.append(f'<div id="{gid}" class="clip" data-start="{s:.3f}" data-duration="{d:.3f}" data-track-index="0" style="position:absolute;left:0;top:1080px;width:1080px;text-align:center">'
+                        f'<div id="{gid}-s" style="display:inline-block;transform:rotate(-12deg);border:12px solid {RED};border-radius:18px;padding:6px 40px 14px;font-family:\'AntonHF\';font-size:130px;color:{RED};line-height:1;background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(0,0,0,.35)">{esc(arg)}</div></div>')
+        fx_ftl.append(f'tl.fromTo("#{gid}-s",{{scale:3.2,opacity:0,rotation:-30}},{{scale:1,opacity:1,rotation:-12,duration:0.22,ease:"power4.in"}},{s+0.2:.3f});')
+        fx_ftl.append(f'tl.to("#{gid}-s",{{opacity:0,duration:0.08}},{s+d-0.08:.3f});')
+        sfx("impact-bass-2", s + 0.42, 0.45); SHAKES.append(s + 0.42)
+        continue
+    fx_items.append(f'<div id="{gid}" class="clip" data-start="{s:.3f}" data-duration="{d:.3f}" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px">{inner}</div>')
+
+def fx_comp(cid, items, tls):
+    return f"""<template>
+<style>
+@font-face{{font-family:'EmojiHF';src:url('assets/fonts/NotoColorEmoji.ttf') format('truetype');}}
+@font-face{{font-family:'AntonHF';font-weight:400;src:url('assets/fonts/Anton-400.ttf') format('truetype');}}
+#root{{position:absolute;inset:0;overflow:hidden}}
+</style>
+<div id="root" data-composition-id="{cid}" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+{chr(10).join(items)}
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(tls)}
+window.__timelines["{cid}"] = tl;
+</script>
+</template>
+"""
+
 # ---------------------------------------------------------------- index.html
 os.makedirs(f"{P}/compositions", exist_ok=True)
 for f in os.listdir(f"{P}/compositions"):
@@ -477,6 +603,8 @@ for cid, h in cards_html.items():
     open(f"{P}/compositions/card-{cid}.html", "w").write(h)
 open(f"{P}/compositions/capb.html", "w").write(cap_comp("capb", groups_b))
 open(f"{P}/compositions/capf.html", "w").write(cap_comp("capf", groups_f))
+open(f"{P}/compositions/fxb.html", "w").write(fx_comp("fxb", fx_items, fx_tl))
+open(f"{P}/compositions/fxf.html", "w").write(fx_comp("fxf", fx_front, fx_ftl))
 
 talk, host = [], []
 for i, (rid, x, y, s) in enumerate(CLIPS):
@@ -501,7 +629,7 @@ for n, (name, t_hit, vol) in enumerate(sorted(SFX, key=lambda z: z[1])):
     lane = next((i for i, le in enumerate(lanes_end) if le <= st), None)
     if lane is None: lanes_end.append(0); lane = len(lanes_end) - 1
     lanes_end[lane] = st + d
-    aud.append(f'<audio id="sfx{n}" class="clip" src="assets/sfx/{name}.mp3" data-start="{st:.3f}" data-duration="{d:.3f}" data-media-start="{ms}" data-track-index="{8+lane}" data-volume="{vol}"></audio>')
+    aud.append(f'<audio id="sfx{n}" class="clip" src="assets/sfx/{name}.mp3" data-start="{st:.3f}" data-duration="{d:.3f}" data-media-start="{ms}" data-track-index="{10+lane}" data-volume="{vol}"></audio>')
 
 ztl = []
 for zi, kt in enumerate(zoom_keys):
@@ -534,7 +662,9 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#000; }}
 #cam, #camfg {{ transform-origin:52% 22%; }}
 #cam video, #camfg video, .bw video {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
 #cam {{ z-index:1; }}
+#fxb {{ z-index:2; }}
 #capb {{ z-index:2; }}
+#fxf {{ z-index:6; }}
 #camfg {{ z-index:3; }}
 #brolls {{ z-index:4; overflow:hidden; }}
 .bw {{ position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:50% 50%; }}
@@ -549,6 +679,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#000; }}
   <div id="cam" class="layer">
 {chr(10).join(talk)}
   </div>
+  <div id="fxb" class="layer" data-composition-id="fxb" data-composition-src="compositions/fxb.html" data-start="0" data-duration="{DUR:.3f}" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
   <div id="capb" class="layer" data-composition-id="capb" data-composition-src="compositions/capb.html" data-start="0" data-duration="{DUR:.3f}" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920"></div>
   <div id="camfg" class="layer" data-layout-allow-occlusion>
 {chr(10).join(host)}
@@ -560,6 +691,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#000; }}
 {chr(10).join(cards)}
   </div>
   <div id="capf" class="layer" data-composition-id="capf" data-composition-src="compositions/capf.html" data-start="0" data-duration="{DUR:.3f}" data-track-index="6" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+  <div id="fxf" class="layer" data-composition-id="fxf" data-composition-src="compositions/fxf.html" data-start="0" data-duration="{DUR:.3f}" data-track-index="8" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
  </div></div>
  <div id="flash" class="layer"></div>
 {chr(10).join(aud)}

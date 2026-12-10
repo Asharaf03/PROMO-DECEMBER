@@ -1,0 +1,17 @@
+<template>
+<style>
+@font-face{font-family:'EmojiHF';src:url('assets/fonts/NotoColorEmoji.ttf') format('truetype');}
+@font-face{font-family:'AntonHF';font-weight:400;src:url('assets/fonts/Anton-400.ttf') format('truetype');}
+#root{position:absolute;inset:0;overflow:hidden}
+</style>
+<div id="root" data-composition-id="fxf" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="fx20" class="clip" data-start="54.033" data-duration="1.967" data-track-index="0" style="position:absolute;left:0;top:1080px;width:1080px;text-align:center"><div id="fx20-s" style="display:inline-block;transform:rotate(-12deg);border:12px solid #FF3B30;border-radius:18px;padding:6px 40px 14px;font-family:'AntonHF';font-size:130px;color:#FF3B30;line-height:1;background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(0,0,0,.35)">STOK TERHAD</div></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#fx20-s",{scale:3.2,opacity:0,rotation:-30},{scale:1,opacity:1,rotation:-12,duration:0.22,ease:"power4.in"},54.233);
+tl.to("#fx20-s",{opacity:0,duration:0.08},55.920);
+window.__timelines["fxf"] = tl;
+</script>
+</template>
